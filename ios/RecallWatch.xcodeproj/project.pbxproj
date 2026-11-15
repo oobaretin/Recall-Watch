@@ -1,0 +1,381 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		BF010001 /* RecallWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010001 /* RecallWatchApp.swift */; };
+		BF010002 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010002 /* RootTabView.swift */; };
+		BF010003 /* OpenFoodFactsAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010003 /* OpenFoodFactsAPI.swift */; };
+		BF010004 /* FDAAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010004 /* FDAAPI.swift */; };
+		BF010005 /* WatchlistStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010005 /* WatchlistStore.swift */; };
+		BF010006 /* RecallCheckService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010006 /* RecallCheckService.swift */; };
+		BF010007 /* SubscriptionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010007 /* SubscriptionStore.swift */; };
+		BF010008 /* WatchlistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010008 /* WatchlistView.swift */; };
+		BF010009 /* ScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010009 /* ScanView.swift */; };
+		BF01000A /* AlertsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR01000A /* AlertsView.swift */; };
+		BF01000B /* RecallDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR01000B /* RecallDetailView.swift */; };
+		BF01000C /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR01000C /* PaywallView.swift */; };
+		BF01000D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR01000D /* SettingsView.swift */; };
+		BF01000E /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR01000E /* BarcodeScannerView.swift */; };
+		BF01000F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FR01000F /* Assets.xcassets */; };
+		BF010010 /* RecallWatchCore in Frameworks */ = {isa = PBXBuildFile; productRef = PR010001 /* RecallWatchCore */; };
+		BF010011 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010011 /* AppDelegate.swift */; };
+		BF010012 /* AppConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010012 /* AppConfiguration.swift */; };
+		BF010013 /* DeviceIdentityStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010013 /* DeviceIdentityStore.swift */; };
+		BF010014 /* SupabaseAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010014 /* SupabaseAuthService.swift */; };
+		BF010015 /* BackendAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010015 /* BackendAPI.swift */; };
+		BF010016 /* PushSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010016 /* PushSyncService.swift */; };
+		BF010017 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010018 /* OnboardingView.swift */; };
+		BF010018 /* OnboardingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010019 /* OnboardingStore.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		FR010001 /* RecallWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecallWatchApp.swift; sourceTree = "<group>"; };
+		FR010002 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		FR010003 /* OpenFoodFactsAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenFoodFactsAPI.swift; sourceTree = "<group>"; };
+		FR010004 /* FDAAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FDAAPI.swift; sourceTree = "<group>"; };
+		FR010005 /* WatchlistStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistStore.swift; sourceTree = "<group>"; };
+		FR010006 /* RecallCheckService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecallCheckService.swift; sourceTree = "<group>"; };
+		FR010007 /* SubscriptionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionStore.swift; sourceTree = "<group>"; };
+		FR010008 /* WatchlistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistView.swift; sourceTree = "<group>"; };
+		FR010009 /* ScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanView.swift; sourceTree = "<group>"; };
+		FR01000A /* AlertsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertsView.swift; sourceTree = "<group>"; };
+		FR01000B /* RecallDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecallDetailView.swift; sourceTree = "<group>"; };
+		FR01000C /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		FR01000D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		FR01000E /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
+		FR01000F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FR010010 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		FR010011 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		FR010012 /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfiguration.swift; sourceTree = "<group>"; };
+		FR010013 /* DeviceIdentityStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceIdentityStore.swift; sourceTree = "<group>"; };
+		FR010014 /* SupabaseAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseAuthService.swift; sourceTree = "<group>"; };
+		FR010015 /* BackendAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendAPI.swift; sourceTree = "<group>"; };
+		FR010016 /* PushSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushSyncService.swift; sourceTree = "<group>"; };
+		FR010017 /* RecallWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RecallWatch.entitlements; sourceTree = "<group>"; };
+		FR010018 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		FR010019 /* OnboardingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingStore.swift; sourceTree = "<group>"; };
+		FR010020 /* RecallWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RecallWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FP010001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BF010010 /* RecallWatchCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		GR010001 = {
+			isa = PBXGroup;
+			children = (
+				GR010002 /* RecallWatch */,
+				GR010003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		GR010002 /* RecallWatch */ = {
+			isa = PBXGroup;
+			children = (
+				FR010001 /* RecallWatchApp.swift */,
+				FR010011 /* AppDelegate.swift */,
+				FR010002 /* RootTabView.swift */,
+				GR010004 /* Services */,
+				GR010005 /* Views */,
+				FR01000F /* Assets.xcassets */,
+				FR010010 /* Info.plist */,
+				FR010017 /* RecallWatch.entitlements */,
+			);
+			path = RecallWatch;
+			sourceTree = "<group>";
+		};
+		GR010003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FR010020 /* RecallWatch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		GR010004 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				FR010003 /* OpenFoodFactsAPI.swift */,
+				FR010004 /* FDAAPI.swift */,
+				FR010005 /* WatchlistStore.swift */,
+				FR010006 /* RecallCheckService.swift */,
+				FR010007 /* SubscriptionStore.swift */,
+				FR010012 /* AppConfiguration.swift */,
+				FR010013 /* DeviceIdentityStore.swift */,
+				FR010014 /* SupabaseAuthService.swift */,
+				FR010015 /* BackendAPI.swift */,
+				FR010016 /* PushSyncService.swift */,
+				FR010019 /* OnboardingStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		GR010005 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				FR010008 /* WatchlistView.swift */,
+				FR010009 /* ScanView.swift */,
+				FR01000A /* AlertsView.swift */,
+				FR01000B /* RecallDetailView.swift */,
+				FR01000C /* PaywallView.swift */,
+				FR01000D /* SettingsView.swift */,
+				FR01000E /* BarcodeScannerView.swift */,
+				FR010018 /* OnboardingView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		NT010001 /* RecallWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CL010003 /* Build configuration list for PBXNativeTarget "RecallWatch" */;
+			buildPhases = (
+				SP010001 /* Sources */,
+				FP010001 /* Frameworks */,
+				RP010001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RecallWatch;
+			packageProductDependencies = (
+				PR010001 /* RecallWatchCore */,
+			);
+			productName = RecallWatch;
+			productReference = FR010020 /* RecallWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		PJ010001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					NT010001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = CL010001 /* Build configuration list for PBXProject "RecallWatch" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = GR010001;
+			packageReferences = (
+				PK010001 /* XCLocalSwiftPackageReference "../RecallWatchCore" */,
+			);
+			productRefGroup = GR010003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				NT010001 /* RecallWatch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		RP010001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BF01000F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		SP010001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BF010001 /* RecallWatchApp.swift in Sources */,
+				BF010002 /* RootTabView.swift in Sources */,
+				BF010003 /* OpenFoodFactsAPI.swift in Sources */,
+				BF010004 /* FDAAPI.swift in Sources */,
+				BF010005 /* WatchlistStore.swift in Sources */,
+				BF010006 /* RecallCheckService.swift in Sources */,
+				BF010007 /* SubscriptionStore.swift in Sources */,
+				BF010008 /* WatchlistView.swift in Sources */,
+				BF010009 /* ScanView.swift in Sources */,
+				BF01000A /* AlertsView.swift in Sources */,
+				BF01000B /* RecallDetailView.swift in Sources */,
+				BF01000C /* PaywallView.swift in Sources */,
+				BF01000D /* SettingsView.swift in Sources */,
+				BF01000E /* BarcodeScannerView.swift in Sources */,
+				BF010011 /* AppDelegate.swift in Sources */,
+				BF010012 /* AppConfiguration.swift in Sources */,
+				BF010013 /* DeviceIdentityStore.swift in Sources */,
+				BF010014 /* SupabaseAuthService.swift in Sources */,
+				BF010015 /* BackendAPI.swift in Sources */,
+				BF010016 /* PushSyncService.swift in Sources */,
+				BF010017 /* OnboardingView.swift in Sources */,
+				BF010018 /* OnboardingStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		BC010001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		BC010002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		BC010003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = RecallWatch/RecallWatch.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RecallWatch/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Recall Watch";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.recallwatch.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BC010004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = RecallWatch/RecallWatch.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RecallWatch/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Recall Watch";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.recallwatch.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CL010001 /* Build configuration list for PBXProject "RecallWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC010001 /* Debug */,
+				BC010002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CL010003 /* Build configuration list for PBXNativeTarget "RecallWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC010003 /* Debug */,
+				BC010004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		PK010001 /* XCLocalSwiftPackageReference "../RecallWatchCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../RecallWatchCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		PR010001 /* RecallWatchCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = PK010001 /* XCLocalSwiftPackageReference "../RecallWatchCore" */;
+			productName = RecallWatchCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = PJ010001 /* Project object */;
+}

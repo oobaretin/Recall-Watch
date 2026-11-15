@@ -1,0 +1,21 @@
+name = "recallwatch-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+FDA_LOOKBACK_LIMIT = "250"
+APNS_BUNDLE_ID = "com.recallwatch.app"
+
+# Create KV: wrangler kv namespace create RECALLWATCH_KV
+# Replace id / preview_id below.
+[[kv_namespaces]]
+binding = "RECALLWATCH_KV"
+id = "00000000000000000000000000000000"
+preview_id = "00000000000000000000000000000000"
+
+[triggers]
+crons = ["0 */6 * * *"]
+
+# Secrets (wrangler secret put):
+# APNS_KEY_ID, APNS_TEAM_ID, APNS_PRIVATE_KEY (contents of .p8, \n escaped)
+# CRON_SECRET (optional, for POST /v1/cron/run)

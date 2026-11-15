@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Recall Watch uses the camera to scan product barcodes.</string>
+	<key>WORKER_BASE_URL</key>
+	<string>REPLACE_WITH_WORKER_URL</string>
+	<key>SUPABASE_URL</key>
+	<string>REPLACE_WITH_SUPABASE_URL</string>
+	<key>SUPABASE_ANON_KEY</key>
+	<string>REPLACE_WITH_SUPABASE_ANON_KEY</string>
+	<key>UILaunchScreen</key>
+	<dict/>
+</dict>
+</plist>
