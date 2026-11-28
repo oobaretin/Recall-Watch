@@ -47,6 +47,10 @@ final class RecallCheckService {
         persist()
     }
 
+    func clearError() {
+        errorMessage = nil
+    }
+
     private func persist() {
         if let data = try? JSONEncoder().encode(matches) {
             UserDefaults.standard.set(data, forKey: storageKey)

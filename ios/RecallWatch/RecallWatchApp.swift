@@ -1,15 +1,26 @@
+import SwiftData
 import SwiftUI
 
 @main
 struct RecallWatchApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
-    @State private var watchlist = WatchlistStore()
+    let sharedModelContainer: ModelContainer
+
+    @State private var watchlist: WatchlistStore
     @State private var subscription = SubscriptionStore()
     @State private var recallCheck = RecallCheckService()
     @State private var pushSync = PushSyncService()
     @State private var onboarding = OnboardingStore()
-    @State private var selectedTab = 0
+    @State private var selectedTab = Theme.Tab.scan
+
+    init() {
+        let container = Self.makeModelContainer()
+        sharedModelContainer = container
+        _watchlist = State(
+            initialValue: WatchlistStore(modelContext: container.mainContext)
+        )
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -19,9 +30,14 @@ struct RecallWatchApp: App {
                 .environment(recallCheck)
                 .environment(pushSync)
                 .environment(onboarding)
+                .tint(Theme.accent)
                 .fullScreenCover(isPresented: showOnboarding) {
-                    OnboardingView { enableNotifications, openScan in
-                        finishOnboarding(enableNotifications: enableNotifications, openScan: openScan)
+                    OnboardingView { enableNotifications, openScan, declinedNotifications in
+                        finishOnboarding(
+                            enableNotifications: enableNotifications,
+                            openScan: openScan,
+                            declinedNotifications: declinedNotifications
+                        )
                     }
                 }
                 .task {
@@ -29,7 +45,9 @@ struct RecallWatchApp: App {
                     appDelegate.pushSync = pushSync
                     await pushSync.prepareSession()
                     if onboarding.isComplete {
-                        await pushSync.enableRemoteNotifications()
+                        if onboarding.userOptedInToPush {
+                            await pushSync.registerWithAPNsIfAllowed()
+                        }
                         await pushSync.syncWithWorker(
                             watchlist: watchlist.items,
                             isPro: subscription.isPro
@@ -48,6 +66,17 @@ struct RecallWatchApp: App {
                     }
                 }
         }
+        .modelContainer(sharedModelContainer)
+    }
+
+    private static func makeModelContainer() -> ModelContainer {
+        let schema = Schema([WatchlistEntity.self])
+        let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+        do {
+            return try ModelContainer(for: schema, configurations: [configuration])
+        } catch {
+            fatalError("Recall Watch SwiftData failed to load: \(error.localizedDescription)")
+        }
     }
 
     private var showOnboarding: Binding<Bool> {
@@ -59,14 +88,23 @@ struct RecallWatchApp: App {
         )
     }
 
-    private func finishOnboarding(enableNotifications: Bool, openScan: Bool) {
+    private func finishOnboarding(
+        enableNotifications: Bool,
+        openScan: Bool,
+        declinedNotifications: Bool
+    ) {
         onboarding.markComplete()
+        if enableNotifications {
+            onboarding.setNotificationPreference(.optedIn)
+        } else if declinedNotifications {
+            onboarding.setNotificationPreference(.declined)
+        }
         if openScan {
-            selectedTab = 1
+            selectedTab = Theme.Tab.scan
         }
         Task {
             if enableNotifications {
-                await pushSync.enableRemoteNotifications()
+                await pushSync.activatePushAfterUserOptIn()
             }
             await pushSync.syncWithWorker(watchlist: watchlist.items, isPro: subscription.isPro)
         }

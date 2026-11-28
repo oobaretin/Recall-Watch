@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "provision": "bash scripts/provision-and-deploy.sh",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
