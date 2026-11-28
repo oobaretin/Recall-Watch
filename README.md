@@ -77,6 +77,10 @@ The iOS app uses a small shared design layer under `ios/RecallWatch/Design/` and
 
 Persistence: watchlist items live in **SwiftData** (`WatchlistEntity`); one-time migration from legacy `UserDefaults` JSON. See [docs/DEVICE_TESTING.md](docs/DEVICE_TESTING.md) for Personal Team signing.
 
+## Legal (App Store)
+
+Draft policies live in [docs/legal/](docs/legal/). Host them at public HTTPS URLs and match `PRIVACY_POLICY_URL` / `TERMS_OF_USE_URL` in `Info.plist` (default suggestion: GitHub Pages — see [docs/legal/README.md](docs/legal/README.md)).
+
 ## Disclaimer
 
 Informational only—not medical or legal advice. Users should confirm with FDA, CPSC, and the manufacturer.

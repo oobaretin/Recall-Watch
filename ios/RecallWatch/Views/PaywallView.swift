@@ -25,6 +25,7 @@ struct PaywallView: View {
                         benefitsBlock
                         plansBlock
                         legalFootnote
+                        LegalLinksRow()
 
                         Button("Restore purchases") {
                             Task { await restore() }

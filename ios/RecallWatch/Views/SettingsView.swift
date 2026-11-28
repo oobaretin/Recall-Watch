@@ -62,6 +62,8 @@ struct SettingsView: View {
                             .font(.footnote)
                             .foregroundStyle(ColorTokens.foregroundSecondary)
                             .padding(.top, SpacingTokens.xs)
+                        LegalLinksRow()
+                            .padding(.top, SpacingTokens.xs)
                     } label: {
                         Text("About Recall Watch")
                             .font(.headline)

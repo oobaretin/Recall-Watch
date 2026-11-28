@@ -1,21 +1,41 @@
 import { getCachedRecalls, readFDACache } from "./cache";
 import { runRecallCron, type CronEnv } from "./cron";
-import { getDevice, registerDevice, syncWatchlist } from "./devices";
+import { registerDevice, syncWatchlist } from "./devices";
 import { matchWatchlist, type WatchlistItem } from "./matcher";
+import { clientKeyFromRequest, rateLimit } from "./rateLimit";
 import type { DeviceRegisterBody, WatchlistSyncBody } from "./types";
+import {
+  validateDeviceId,
+  validateMatchBody,
+  validateRegisterBody,
+  validateSyncBody,
+} from "./validation";
 
 export interface Env extends CronEnv {
   FDA_LOOKBACK_LIMIT?: string;
   CRON_SECRET?: string;
 }
 
-function json(data: unknown, status = 200): Response {
-  return Response.json(data, { status });
+function json(data: unknown, status = 200, extraHeaders?: Record<string, string>): Response {
+  return Response.json(data, {
+    status,
+    headers: {
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer",
+      "X-Frame-Options": "DENY",
+      "Permissions-Policy": "interest-cohort=()",
+      ...extraHeaders,
+    },
+  });
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    const rate = await rateLimit(env.RECALLWATCH_KV, clientKeyFromRequest(request));
+    if (!rate.allowed) {
+      return json({ error: "Too many requests" }, 429, { "Retry-After": "60" });
+    }
 
     if (request.method === "GET" && url.pathname === "/health") {
       return json({ ok: true });
@@ -43,9 +63,17 @@ export default {
       } catch {
         return json({ error: "Invalid JSON" }, 400);
       }
-      if (!body.deviceId) return json({ error: "deviceId required" }, 400);
+      const err = validateRegisterBody(body);
+      if (err) return json({ error: err }, 400);
       const record = await registerDevice(env.RECALLWATCH_KV, body);
-      return json({ device: sanitizeDevice(record) });
+      return json({
+        device: {
+          deviceId: record.deviceId,
+          hasPushToken: Boolean(record.pushToken),
+          itemCount: record.items.length,
+          updatedAt: record.updatedAt,
+        },
+      });
     }
 
     if (request.method === "POST" && url.pathname === "/v1/watchlist/sync") {
@@ -55,20 +83,20 @@ export default {
       } catch {
         return json({ error: "Invalid JSON" }, 400);
       }
-      if (!body.deviceId) return json({ error: "deviceId required" }, 400);
+      const err = validateSyncBody(body);
+      if (err) return json({ error: err }, 400);
       try {
         const record = await syncWatchlist(env.RECALLWATCH_KV, body);
-        return json({ device: sanitizeDevice(record) });
+        return json({
+          device: {
+            deviceId: record.deviceId,
+            itemCount: record.items.length,
+            updatedAt: record.updatedAt,
+          },
+        });
       } catch {
         return json({ error: "Device not registered" }, 404);
       }
-    }
-
-    if (request.method === "GET" && url.pathname.startsWith("/v1/devices/")) {
-      const deviceId = url.pathname.replace("/v1/devices/", "");
-      const record = await getDevice(env.RECALLWATCH_KV, deviceId);
-      if (!record) return json({ error: "Not found" }, 404);
-      return json({ device: sanitizeDevice(record) });
     }
 
     if (request.method === "POST" && url.pathname === "/v1/match") {
@@ -80,6 +108,8 @@ export default {
       }
 
       const watchlist = body.watchlist ?? [];
+      const err = validateMatchBody(watchlist);
+      if (err) return json({ error: err }, 400);
       if (watchlist.length === 0) {
         return json({ matches: [] });
       }
@@ -91,8 +121,11 @@ export default {
     }
 
     if (request.method === "POST" && url.pathname === "/v1/cron/run") {
+      if (!env.CRON_SECRET) {
+        return json({ error: "Manual cron disabled (set CRON_SECRET)" }, 503);
+      }
       const token = request.headers.get("x-cron-secret");
-      if (env.CRON_SECRET && token !== env.CRON_SECRET) {
+      if (token !== env.CRON_SECRET) {
         return json({ error: "Unauthorized" }, 401);
       }
       await runRecallCron(env);
@@ -106,16 +139,3 @@ export default {
     ctx.waitUntil(runRecallCron(env));
   },
 };
-
-function sanitizeDevice(device: Awaited<ReturnType<typeof getDevice>>) {
-  if (!device) return null;
-  return {
-    deviceId: device.deviceId,
-    authUserId: device.authUserId,
-    hasPushToken: Boolean(device.pushToken),
-    pushEnvironment: device.pushEnvironment,
-    itemCount: device.items.length,
-    updatedAt: device.updatedAt,
-    isPro: device.isPro ?? false,
-  };
-}

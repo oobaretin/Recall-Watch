@@ -49,6 +49,7 @@
 		BF010034 /* AlertMatchCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010038 /* AlertMatchCard.swift */; };
 		BF010035 /* SettingsSectionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010039 /* SettingsSectionCard.swift */; };
 		BF010036 /* PaywallPlanCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010040 /* PaywallPlanCard.swift */; };
+		BF010037 /* LegalLinksRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010041 /* LegalLinksRow.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -97,6 +98,7 @@
 		FR010038 /* AlertMatchCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertMatchCard.swift; sourceTree = "<group>"; };
 		FR010039 /* SettingsSectionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSectionCard.swift; sourceTree = "<group>"; };
 		FR010040 /* PaywallPlanCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallPlanCard.swift; sourceTree = "<group>"; };
+		FR010041 /* LegalLinksRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegalLinksRow.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -214,6 +216,7 @@
 				FR010038 /* AlertMatchCard.swift */,
 				FR010039 /* SettingsSectionCard.swift */,
 				FR010040 /* PaywallPlanCard.swift */,
+				FR010041 /* LegalLinksRow.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -341,6 +344,7 @@
 				BF010034 /* AlertMatchCard.swift in Sources */,
 				BF010035 /* SettingsSectionCard.swift in Sources */,
 				BF010036 /* PaywallPlanCard.swift in Sources */,
+				BF010037 /* LegalLinksRow.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

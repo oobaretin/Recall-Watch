@@ -23,6 +23,19 @@ enum AppConfiguration {
         workerBaseURL != nil
     }
 
+    static var privacyPolicyURL: URL? {
+        urlFromPlist("PRIVACY_POLICY_URL")
+    }
+
+    static var termsOfUseURL: URL? {
+        urlFromPlist("TERMS_OF_USE_URL")
+    }
+
+    private static func urlFromPlist(_ key: String) -> URL? {
+        guard let string = bundleString(key) else { return nil }
+        return URL(string: string)
+    }
+
     private static func bundleString(_ key: String) -> String? {
         guard let value = Bundle.main.object(forInfoDictionaryKey: key) as? String,
               !value.trimmingCharacters(in: .whitespaces).isEmpty,

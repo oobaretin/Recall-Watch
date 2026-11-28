@@ -10,6 +10,10 @@
 	<string>REPLACE_WITH_SUPABASE_URL</string>
 	<key>SUPABASE_ANON_KEY</key>
 	<string>REPLACE_WITH_SUPABASE_ANON_KEY</string>
+	<key>PRIVACY_POLICY_URL</key>
+	<string>https://oobaretin.github.io/Recall-Watch/privacy</string>
+	<key>TERMS_OF_USE_URL</key>
+	<string>https://oobaretin.github.io/Recall-Watch/terms</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 </dict>
