@@ -16,13 +16,29 @@ final class PushSyncService: NSObject {
         await refreshNotificationStatus()
     }
 
-    /// Call after onboarding when the user opts in, or on launch if onboarding was completed earlier.
-    func enableRemoteNotifications() async {
+    /// After onboarding opt-in or Settings — request permission once if needed, then register with APNs.
+    func activatePushAfterUserOptIn() async {
         let center = UNUserNotificationCenter.current()
-        _ = try? await center.requestAuthorization(options: [.alert, .sound, .badge])
+        let settings = await center.notificationSettings()
+        if settings.authorizationStatus == .notDetermined {
+            _ = try? await center.requestAuthorization(options: [.alert, .sound, .badge])
+        }
         await refreshNotificationStatus()
-        await MainActor.run {
-            UIApplication.shared.registerForRemoteNotifications()
+        await registerWithAPNsIfAllowed()
+    }
+
+    /// Subsequent launches: only register if already authorized (no re-prompt).
+    func registerWithAPNsIfAllowed() async {
+        await refreshNotificationStatus()
+        switch authorizationStatus {
+        case .authorized, .provisional, .ephemeral:
+            await MainActor.run {
+                UIApplication.shared.registerForRemoteNotifications()
+            }
+        case .denied, .notDetermined:
+            break
+        @unknown default:
+            break
         }
     }
 
@@ -37,6 +53,10 @@ final class PushSyncService: NSObject {
 
     func recordRegistrationFailure(_ error: Error) {
         lastSyncError = error.localizedDescription
+    }
+
+    func clearLastSyncError() {
+        lastSyncError = nil
     }
 
     func syncWithWorker(watchlist: [WatchlistItem], isPro: Bool) async {

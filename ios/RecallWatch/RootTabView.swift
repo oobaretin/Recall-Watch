@@ -2,24 +2,32 @@ import SwiftUI
 
 struct RootTabView: View {
     @Binding var selection: Int
+    @Environment(RecallCheckService.self) private var recallCheck
+
+    private var alertBadge: String? {
+        let count = recallCheck.matches.count
+        guard count > 0 else { return nil }
+        return count > 99 ? "99+" : "\(count)"
+    }
 
     var body: some View {
         TabView(selection: $selection) {
-            WatchlistView()
-                .tabItem { Label("Watchlist", systemImage: "list.bullet.rectangle") }
-                .tag(0)
-
-            ScanView()
+            ScanView(selectedTab: $selection)
                 .tabItem { Label("Scan", systemImage: "barcode.viewfinder") }
-                .tag(1)
+                .tag(Theme.Tab.scan)
 
-            AlertsView()
+            WatchlistView(selectedTab: $selection)
+                .tabItem { Label("Watchlist", systemImage: "list.bullet.rectangle") }
+                .tag(Theme.Tab.watchlist)
+
+            AlertsView(selectedTab: $selection)
                 .tabItem { Label("Alerts", systemImage: "bell.badge") }
-                .tag(2)
+                .tag(Theme.Tab.alerts)
+                .badge(alertBadge)
 
             SettingsView()
                 .tabItem { Label("Settings", systemImage: "gearshape") }
-                .tag(3)
+                .tag(Theme.Tab.settings)
         }
     }
 }

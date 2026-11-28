@@ -10,8 +10,8 @@ APNS_BUNDLE_ID = "com.recallwatch.app"
 # Replace id / preview_id below.
 [[kv_namespaces]]
 binding = "RECALLWATCH_KV"
-id = "00000000000000000000000000000000"
-preview_id = "00000000000000000000000000000000"
+id = "27dea068d8854f05840b64b09c6591c1"
+preview_id = "db7e9ea8be0446cc93631789159c02e8"
 
 [triggers]
 crons = ["0 */6 * * *"]

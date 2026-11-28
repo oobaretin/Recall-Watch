@@ -6,6 +6,8 @@ import StoreKit
 final class SubscriptionStore {
   private(set) var products: [Product] = []
   private(set) var isPro: Bool = false
+  private(set) var lastLoadError: String?
+  private(set) var isLoadingProducts = false
 
   private let productIDs = ["recallwatch.pro.monthly", "recallwatch.pro.yearly"]
   private var updates: Task<Void, Never>?
@@ -21,11 +23,25 @@ final class SubscriptionStore {
   }
 
   func loadProducts() async {
+    lastLoadError = nil
+    isLoadingProducts = true
+    defer { isLoadingProducts = false }
     do {
-      products = try await Product.products(for: productIDs)
+      let loaded = try await Product.products(for: productIDs)
         .sorted { $0.price < $1.price }
+      products = loaded
+      if loaded.isEmpty {
+        #if targetEnvironment(simulator)
+        lastLoadError =
+          "No StoreKit products. Rebuild from Xcode with Scheme → Run → StoreKit Configuration = RecallWatch.storekit."
+        #else
+        lastLoadError =
+          "No products from App Store Connect. Create recallwatch.pro.monthly and recallwatch.pro.yearly for bundle com.recallwatch.app."
+        #endif
+      }
     } catch {
       products = []
+      lastLoadError = error.localizedDescription
     }
   }
 

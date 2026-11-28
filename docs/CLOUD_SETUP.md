@@ -11,6 +11,25 @@ iOS (SwiftUI + VisionKit)
 
 ## 1. Cloudflare Worker
 
+**One-shot (after login):**
+
+```bash
+cd backend
+npx wrangler login    # once per machine
+```
+
+**First time on this Cloudflare account:** open [Workers onboarding](https://dash.cloudflare.com/?to=/:account/workers/onboarding) and **register a `workers.dev` subdomain** (Wrangler cannot deploy without this).
+
+```bash
+npm run provision     # KV + update wrangler.toml + deploy + health check
+```
+
+If deploy fails with “register a workers.dev subdomain”, complete onboarding, then run **`npx wrangler deploy`** in your terminal (answer **yes** to register if prompted).
+
+Then set `WORKER_BASE_URL` in `ios/RecallWatch/Info.plist` to `https://recallwatch-api.<your-subdomain>.workers.dev`.
+
+**Manual steps** (if you prefer):
+
 ```bash
 cd backend
 npm install
@@ -35,10 +54,14 @@ curl -X POST "$WORKER_URL/v1/cron/run" -H "x-cron-secret: $CRON_SECRET"
 
 ## 2. Apple Push (APNs)
 
+**Personal (free) Apple teams cannot use Push Notifications.** `RecallWatch.entitlements` is intentionally empty so you can run on a device while prototyping. Watchlist sync and local notification permission UI still work; remote APNs tokens require a paid membership.
+
+When you join the Apple Developer Program:
+
 1. In Apple Developer: Keys → create **Apple Push Notifications service (APNs)** key (.p8).
 2. Note **Key ID** and **Team ID**.
-3. Enable **Push Notifications** capability for App ID `com.recallwatch.app`.
-4. Set `RecallWatch.entitlements` `aps-environment` to `production` for release builds.
+3. In Xcode: **Signing & Capabilities** → add **Push Notifications** for `com.recallwatch.app`.
+4. Add to `RecallWatch.entitlements`: key `aps-environment` → `development` (Debug) or `production` (Release/TestFlight).
 
 ## 3. iOS `Info.plist`
 

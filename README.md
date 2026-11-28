@@ -57,6 +57,26 @@ The **RecallWatch** scheme uses `RecallWatch/Configuration/RecallWatch.storekit`
 
 For TestFlight/App Store, create matching auto-renewable subscriptions in App Store Connect with the same product IDs.
 
+## UX & design system
+
+The iOS app uses a small shared design layer under `ios/RecallWatch/Design/` and reusable components in `ios/RecallWatch/Components/`.
+
+| Token / helper | Purpose |
+|----------------|---------|
+| `ColorTokens`, `SpacingTokens`, `MotionTokens` | Semantic colors, 44pt touch targets, spring timing (under ~400ms feedback) |
+| `HapticFeedback`, `SuccessPulse` | Success pulse + `UIImpact`/`UINotification` haptics |
+| `MotionAccess` | Respects **Reduce Motion** |
+| `PrimaryActionButton`, `EmptyStateView`, `ErrorBannerView`, `LoadingRow` | One primary CTA per screen, loading / empty / error |
+
+**Tab UX (high level):**
+
+- **Scan** — bottom **Scan barcode** CTA, redacted lookup preview, manual UPC in a disclosure group.
+- **Watchlist** — SwiftData persistence; cards expand with `matchedGeometryEffect` into item detail → FDA recall drill-down.
+- **Alerts** — staggered mask reveal on match cards; bottom **Check for recalls**.
+- **Settings / onboarding / paywall** — card layout, progressive disclosure, selectable StoreKit plans with a single subscribe CTA.
+
+Persistence: watchlist items live in **SwiftData** (`WatchlistEntity`); one-time migration from legacy `UserDefaults` JSON. See [docs/DEVICE_TESTING.md](docs/DEVICE_TESTING.md) for Personal Team signing.
+
 ## Disclaimer
 
 Informational only—not medical or legal advice. Users should confirm with FDA, CPSC, and the manufacturer.
