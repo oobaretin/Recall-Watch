@@ -22,7 +22,7 @@ struct ErrorBannerView: View {
         }
         .buttonStyle(.plain)
         .frame(minWidth: SpacingTokens.minTouch, minHeight: SpacingTokens.minTouch)
-        .accessibilityLabel("Dismiss error")
+        .accessibilityLabel(L10n.Action.dismissError)
       }
     }
     .padding(SpacingTokens.md)

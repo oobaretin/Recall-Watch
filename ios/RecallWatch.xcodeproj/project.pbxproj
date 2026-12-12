@@ -35,7 +35,9 @@
 		BF010020 /* ColorTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010024 /* ColorTokens.swift */; };
 		BF010021 /* SpacingTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010025 /* SpacingTokens.swift */; };
 		BF010022 /* MotionTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010026 /* MotionTokens.swift */; };
-		BF010023 /* HapticFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010027 /* HapticFeedback.swift */; };
+		BF010023 /* HapticCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010027 /* HapticCoordinator.swift */; };
+		BF01003B /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010043 /* L10n.swift */; };
+		BF01003C /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FR010044 /* Localizable.xcstrings */; };
 		BF010024 /* SuccessPulseModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010028 /* SuccessPulseModifier.swift */; };
 		BF010025 /* PrimaryActionButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010029 /* PrimaryActionButton.swift */; };
 		BF010026 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FR010030 /* EmptyStateView.swift */; };
@@ -85,7 +87,9 @@
 		FR010024 /* ColorTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorTokens.swift; sourceTree = "<group>"; };
 		FR010025 /* SpacingTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpacingTokens.swift; sourceTree = "<group>"; };
 		FR010026 /* MotionTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionTokens.swift; sourceTree = "<group>"; };
-		FR010027 /* HapticFeedback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticFeedback.swift; sourceTree = "<group>"; };
+		FR010027 /* HapticCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticCoordinator.swift; sourceTree = "<group>"; };
+		FR010043 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		FR010044 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		FR010028 /* SuccessPulseModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuccessPulseModifier.swift; sourceTree = "<group>"; };
 		FR010029 /* PrimaryActionButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryActionButton.swift; sourceTree = "<group>"; };
 		FR010030 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
@@ -131,6 +135,7 @@
 				FR010002 /* RootTabView.swift */,
 				FR010021 /* Theme.swift */,
 				GR010007 /* Design */,
+				GR010010 /* Localization */,
 				GR010008 /* Components */,
 				GR010009 /* Models */,
 				GR010004 /* Services */,
@@ -200,10 +205,19 @@
 				FR010024 /* ColorTokens.swift */,
 				FR010025 /* SpacingTokens.swift */,
 				FR010026 /* MotionTokens.swift */,
-				FR010027 /* HapticFeedback.swift */,
+				FR010027 /* HapticCoordinator.swift */,
 				FR010028 /* SuccessPulseModifier.swift */,
 			);
 			path = Design;
+			sourceTree = "<group>";
+		};
+		GR010010 /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				FR010043 /* L10n.swift */,
+				FR010044 /* Localizable.xcstrings */,
+			);
+			path = Localization;
 			sourceTree = "<group>";
 		};
 		GR010008 /* Components */ = {
@@ -297,6 +311,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BF01000F /* Assets.xcassets in Resources */,
+				BF01003C /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -333,7 +348,7 @@
 				BF010020 /* ColorTokens.swift in Sources */,
 				BF010021 /* SpacingTokens.swift in Sources */,
 				BF010022 /* MotionTokens.swift in Sources */,
-				BF010023 /* HapticFeedback.swift in Sources */,
+				BF010023 /* HapticCoordinator.swift in Sources */,
 				BF010024 /* SuccessPulseModifier.swift in Sources */,
 				BF010025 /* PrimaryActionButton.swift in Sources */,
 				BF010026 /* EmptyStateView.swift in Sources */,
@@ -349,6 +364,7 @@
 				BF010036 /* PaywallPlanCard.swift in Sources */,
 				BF010037 /* LegalLinksRow.swift in Sources */,
 				BF010038 /* ScaledSymbolImage.swift in Sources */,
+				BF01003B /* L10n.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -370,7 +386,7 @@
 					"DEBUG=1",
 					"$(inherited)",
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -389,7 +405,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;

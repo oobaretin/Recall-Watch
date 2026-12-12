@@ -10,6 +10,7 @@ struct WatchlistItemDetailView: View {
     let onDelete: () -> Void
     let onOpenMatch: (RecallMatch) -> Void
 
+    @Environment(HapticCoordinator.self) private var haptics
     @State private var confirmDelete = false
 
     var body: some View {
@@ -19,16 +20,16 @@ struct WatchlistItemDetailView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: SpacingTokens.lg) {
                     if matches.isEmpty {
-                        Text("No FDA matches yet for this item. Run a recall check from your watchlist.")
+                        Text(L10n.Detail.noMatches)
                             .font(.subheadline)
                             .foregroundStyle(ColorTokens.foregroundSecondary)
                     } else {
-                        Text("Recall matches")
+                        Text(L10n.Detail.recallMatches)
                             .font(.headline)
 
                         ForEach(matches, id: \.recall.id) { match in
                             Button {
-                                HapticFeedback.lightImpact()
+                                haptics.lightImpact()
                                 onOpenMatch(match)
                             } label: {
                                 matchRow(match)
@@ -52,7 +53,7 @@ struct WatchlistItemDetailView: View {
             titleVisibility: .visible
         ) {
             Button("Remove from watchlist", role: .destructive) {
-                HapticFeedback.warning()
+                haptics.warning()
                 onDelete()
             }
             Button("Cancel", role: .cancel) {}
@@ -72,7 +73,7 @@ struct WatchlistItemDetailView: View {
                         .frame(minWidth: SpacingTokens.minTouch, minHeight: SpacingTokens.minTouch)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Close")
+                .accessibilityLabel(L10n.Action.close)
 
                 Spacer()
 
@@ -82,7 +83,7 @@ struct WatchlistItemDetailView: View {
                 .font(.footnote)
                 .foregroundStyle(ColorTokens.danger)
                 .frame(minHeight: SpacingTokens.minTouch)
-                .accessibilityLabel("Remove from watchlist")
+                .accessibilityLabel(L10n.Action.removeFromWatchlist)
             }
 
             Text(item.productName)
@@ -105,7 +106,7 @@ struct WatchlistItemDetailView: View {
 
     private func matchRow(_ match: RecallMatch) -> some View {
         VStack(alignment: .leading, spacing: SpacingTokens.xs) {
-            Text(match.confidence == .strong ? "Likely match" : "Possible match")
+            Text(match.confidence == .strong ? L10n.Card.likelyShort : L10n.Card.possibleShort)
                 .font(.caption.weight(.bold))
                 .foregroundStyle(match.confidence == .strong ? ColorTokens.warning : ColorTokens.foregroundSecondary)
 
@@ -131,7 +132,7 @@ struct WatchlistItemDetailView: View {
     }
 
     private var disclaimer: some View {
-        Text("Matches are heuristic. Confirm with the manufacturer and FDA before discarding products.")
+        Text(L10n.Detail.heuristic)
             .font(.footnote)
             .foregroundStyle(ColorTokens.foregroundSecondary)
     }

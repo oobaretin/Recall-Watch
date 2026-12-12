@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Brief scale + glow on success; disabled when Reduce Motion is on.
 struct SuccessPulseModifier: ViewModifier {
+  @Environment(HapticCoordinator.self) private var haptics
   @State private var pulsing = false
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -21,10 +22,10 @@ struct SuccessPulseModifier: ViewModifier {
       }
       .onReceive(NotificationCenter.default.publisher(for: .recallWatchSuccessPulse)) { _ in
         if reduceMotion {
-          HapticFeedback.success()
+          haptics.success()
         } else {
           pulsing = true
-          HapticFeedback.success()
+          haptics.success()
         }
       }
   }

@@ -27,7 +27,7 @@ struct PaywallPlanCard: View {
                         .font(.title3.weight(.semibold))
                         .foregroundStyle(ColorTokens.brandTeal)
                     if product.id.contains("yearly") {
-                        Text("Best value")
+                        Text(L10n.Paywall.bestValue)
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(ColorTokens.accent)
                     }

@@ -19,8 +19,8 @@ struct SettingsView: View {
                         }
                     }
 
-                    SettingsSectionCard(title: "Recall alerts", systemImage: "bell.badge") {
-                        LabeledContent("Notifications", value: label(for: pushSync.authorizationStatus))
+                    SettingsSectionCard(title: L10n.Settings.sectionAlerts, systemImage: "bell.badge") {
+                        LabeledContent(L10n.Settings.notifications, value: label(for: pushSync.authorizationStatus))
 
                         DisclosureGroup(isExpanded: $monitoringDetailsExpanded) {
                             Text(monitoringFootnote)
@@ -28,13 +28,13 @@ struct SettingsView: View {
                                 .foregroundStyle(ColorTokens.foregroundSecondary)
                                 .padding(.top, SpacingTokens.xxs)
                         } label: {
-                            Text("How monitoring works")
+                            Text(L10n.Settings.howMonitoring)
                                 .font(.subheadline)
                         }
                         .tint(ColorTokens.brandTeal)
 
                         if pushSync.authorizationStatus == .denied || pushSync.authorizationStatus == .notDetermined {
-                            Button("Enable notifications") {
+                            Button(L10n.Action.enableNotifications) {
                                 Task {
                                     onboarding.setNotificationPreference(.optedIn)
                                     await pushSync.activatePushAfterUserOptIn()
@@ -46,10 +46,10 @@ struct SettingsView: View {
                         }
                     }
 
-                    SettingsSectionCard(title: "Account", systemImage: "person.crop.circle") {
-                        LabeledContent("Plan", value: subscription.isPro ? "Pro" : "Free")
+                    SettingsSectionCard(title: L10n.Settings.sectionAccount, systemImage: "person.crop.circle") {
+                        LabeledContent(L10n.Settings.plan, value: subscription.isPro ? L10n.Settings.planPro : L10n.Settings.planFree)
                         if !subscription.isPro {
-                            Button("See Pro benefits") {
+                            Button(L10n.Settings.seePro) {
                                 showPaywall = true
                             }
                             .font(.subheadline)
@@ -65,7 +65,7 @@ struct SettingsView: View {
                         LegalLinksRow()
                             .padding(.top, SpacingTokens.xs)
                     } label: {
-                        Text("About Recall Watch")
+                        Text(L10n.Settings.about)
                             .font(.headline)
                     }
                     .padding(SpacingTokens.md)
@@ -77,7 +77,7 @@ struct SettingsView: View {
                         VStack(alignment: .leading, spacing: SpacingTokens.sm) {
                             LabeledContent("Worker", value: AppConfiguration.enableCloudChecks ? "Connected" : "Not configured")
                             LabeledContent("Push token", value: pushSync.pushTokenHex == nil ? "Pending" : "Registered")
-                            Button("Show onboarding again") {
+                            Button(L10n.Settings.showOnboarding) {
                                 onboarding.isComplete = false
                             }
                             .font(.footnote)
@@ -93,10 +93,10 @@ struct SettingsView: View {
                 .padding(.vertical, SpacingTokens.md)
                 .padding(.bottom, SpacingTokens.xl)
             }
-            .navigationTitle("Settings")
+            .navigationTitle(L10n.Nav.settings)
             .safeAreaInset(edge: .bottom) {
                 if !subscription.isPro {
-                    PrimaryActionButton(title: "Upgrade to Pro") {
+                    PrimaryActionButton(title: L10n.Action.upgradePro) {
                         showPaywall = true
                     }
                     .padding(.horizontal, SpacingTokens.screenHorizontal)

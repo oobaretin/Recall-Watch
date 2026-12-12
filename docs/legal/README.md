@@ -6,7 +6,7 @@ Host `PRIVACY.md` and `TERMS.md` as public HTTPS pages (App Store and paywall ne
 
 | Approach | Privacy URL | Terms URL |
 |----------|-------------|-----------|
-| **GitHub Pages** (repo `Recall-Watch`) | `https://oobaretin.github.io/Recall-Watch/privacy` | `https://oobaretin.github.io/Recall-Watch/terms` |
+| **GitHub Pages** (repo `Recall-Watch`, `/docs`) | `https://oobaretin.github.io/Recall-Watch/privacy.html` | `https://oobaretin.github.io/Recall-Watch/terms.html` |
 | **Custom domain** | `https://yourdomain.com/privacy` | `https://yourdomain.com/terms` |
 | **Cloudflare Pages** | `https://recall-watch.pages.dev/privacy` | `https://recall-watch.pages.dev/terms` |
 

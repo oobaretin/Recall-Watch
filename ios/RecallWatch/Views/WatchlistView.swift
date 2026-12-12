@@ -7,6 +7,7 @@ struct WatchlistView: View {
     @Environment(WatchlistStore.self) private var watchlist
     @Environment(SubscriptionStore.self) private var subscription
     @Environment(RecallCheckService.self) private var recallCheck
+    @Environment(HapticCoordinator.self) private var haptics
 
     @Namespace private var watchlistNamespace
     @State private var expandedItemID: UUID?
@@ -48,7 +49,7 @@ struct WatchlistView: View {
                 }
             }
             .animation(MotionAccess.animation(MotionTokens.springSnappy) ?? .linear(duration: 0.01), value: expandedItemID)
-            .navigationTitle("Watchlist")
+            .navigationTitle(L10n.Nav.watchlist)
             .navigationDestination(item: $openMatch) { match in
                 RecallDetailView(
                     match: match,
@@ -71,11 +72,11 @@ struct WatchlistView: View {
                         if recallCheck.isLoading {
                             ProgressView()
                         } else {
-                            Label("Check recalls", systemImage: "arrow.clockwise")
+                            Label(L10n.Action.checkRecalls, systemImage: "arrow.clockwise")
                         }
                     }
                     .disabled(watchlist.items.isEmpty || recallCheck.isLoading || expandedItemID != nil)
-                    .accessibilityLabel("Check recalls")
+                    .accessibilityLabel(L10n.Action.checkRecalls)
                 }
                 if let last = recallCheck.lastChecked, !watchlist.items.isEmpty, expandedItemID == nil {
                     ToolbarItem(placement: .topBarLeading) {
@@ -88,7 +89,7 @@ struct WatchlistView: View {
             .safeAreaInset(edge: .bottom) {
                 if expandedItemID == nil, !watchlist.items.isEmpty {
                     PrimaryActionButton(
-                        title: recallCheck.isLoading ? "Checking…" : "Check all recalls",
+                        title: recallCheck.isLoading ? L10n.Action.checking : L10n.Action.checkAllRecalls,
                         isLoading: recallCheck.isLoading
                     ) {
                         Task { await checkRecalls() }
@@ -108,18 +109,18 @@ struct WatchlistView: View {
                 watchlist.isPro = pro
             }
             .confirmationDialog(
-                "Remove this item?",
+                L10n.watchlistRemoveConfirm,
                 isPresented: $showDeleteConfirmation,
                 titleVisibility: .visible
             ) {
-                Button("Remove", role: .destructive) {
+                Button(L10n.Action.remove, role: .destructive) {
                     if let id = pendingDeleteID {
                         watchlist.remove(id: id)
-                        HapticFeedback.warning()
+                        haptics.warning()
                     }
                     pendingDeleteID = nil
                 }
-                Button("Cancel", role: .cancel) {
+                Button(L10n.Action.cancel, role: .cancel) {
                     pendingDeleteID = nil
                 }
             }
@@ -144,11 +145,11 @@ struct WatchlistView: View {
             } else if watchlist.items.isEmpty {
                 EmptyStateView(
                     systemImage: "cart",
-                    title: "Nothing on your watchlist",
-                    message: "Scan a barcode to add pantry items and check FDA recalls."
+                    title: L10n.Empty.watchlistTitle,
+                    message: L10n.Empty.watchlistMessage
                 )
                 .safeAreaInset(edge: .bottom) {
-                    PrimaryActionButton(title: "Scan your first product") {
+                    PrimaryActionButton(title: L10n.Action.scanFirstProduct) {
                         selectedTab = Theme.Tab.scan
                     }
                     .padding(.horizontal, SpacingTokens.screenHorizontal)
@@ -158,7 +159,7 @@ struct WatchlistView: View {
                 ScrollView {
                     LazyVStack(spacing: SpacingTokens.sm) {
                         if !watchlist.isPro {
-                            Text("\(watchlist.items.count)/\(WatchlistStore.freeItemLimit) items (Free)")
+                            Text(L10n.watchlistFreeCount(current: watchlist.items.count, limit: WatchlistStore.freeItemLimit))
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -168,7 +169,7 @@ struct WatchlistView: View {
                             if expandedItemID != item.id {
                                 Button {
                                     MotionAccess.withPreferred {
-                                        HapticFeedback.selectionChanged()
+                                        haptics.selectionChanged()
                                         expandedItemID = item.id
                                     }
                                 } label: {
@@ -181,7 +182,7 @@ struct WatchlistView: View {
                                     )
                                 }
                                 .buttonStyle(.plain)
-                                .accessibilityHint("Expands product details")
+                                .accessibilityHint(L10n.Action.expandProductDetails)
                                 .overlay(alignment: .topTrailing) {
                                     Button {
                                         pendingDeleteID = item.id
@@ -193,7 +194,7 @@ struct WatchlistView: View {
                                             .frame(minWidth: SpacingTokens.minTouch, minHeight: SpacingTokens.minTouch)
                                     }
                                     .buttonStyle(.plain)
-                                    .accessibilityLabel("Remove from watchlist")
+                                    .accessibilityLabel(L10n.Action.removeFromWatchlist)
                                     .padding(.trailing, SpacingTokens.xxs)
                                 }
                                 .opacity(revealedIDs.contains(item.id) ? 1 : 0)

@@ -33,7 +33,7 @@ struct WatchlistProductCard: View {
                             .frame(minWidth: SpacingTokens.minTouch, minHeight: SpacingTokens.minTouch)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Remove from watchlist")
+                    .accessibilityLabel(L10n.Action.removeFromWatchlist)
                 }
             }
 
@@ -63,7 +63,7 @@ struct WatchlistProductCard: View {
         .font(.caption)
         .foregroundStyle(isStrong ? ColorTokens.warning : ColorTokens.foregroundSecondary)
         .contentTransition(.symbolEffect(.replace))
-      Text(isStrong ? "Likely recall match" : "Possible recall match")
+      Text(isStrong ? L10n.Card.likelyMatch : L10n.Card.possibleMatch)
         .font(.caption.weight(.semibold))
     }
     .padding(.horizontal, SpacingTokens.sm)

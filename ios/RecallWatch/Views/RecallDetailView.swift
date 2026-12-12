@@ -46,13 +46,13 @@ struct RecallDetailView: View {
             }
 
             Section {
-                Link("Search on openFDA", destination: Self.openFDAURL)
-                Text("Confirm with the manufacturer and FDA before discarding or consuming products.")
+                Link(L10n.Detail.openFDA, destination: Self.openFDAURL)
+                Text(L10n.Detail.fdaDisclaimer)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
         }
-        .navigationTitle("Recall detail")
+        .navigationTitle(L10n.Nav.recallDetail)
         .navigationBarTitleDisplayMode(.inline)
     }
 

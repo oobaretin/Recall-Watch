@@ -23,7 +23,7 @@ struct AlertMatchCard: View {
                 .foregroundStyle(ColorTokens.foregroundSecondary)
 
             if let item = watchlistItem {
-                Text("On your list: \(item.productName)")
+                Text(L10n.Card.onYourList(item.productName))
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             }
@@ -45,7 +45,7 @@ struct AlertMatchCard: View {
                 .stroke(isStrong ? ColorTokens.warning.opacity(0.35) : ColorTokens.warning.opacity(0.2), lineWidth: 1)
         )
         .accessibilityElement(children: .combine)
-        .accessibilityHint("Opens recall details")
+        .accessibilityHint(L10n.Card.opensRecall)
     }
 
     private var severityBadge: some View {
@@ -56,13 +56,13 @@ struct AlertMatchCard: View {
                 .contentTransition(.symbolEffect(.replace))
                 .accessibilityHidden(true)
 
-            Text(isStrong ? "Likely match" : "Possible match")
+            Text(isStrong ? L10n.Card.likelyShort : L10n.Card.possibleShort)
                 .font(.caption.weight(.bold))
         }
         .padding(.horizontal, SpacingTokens.sm)
         .padding(.vertical, SpacingTokens.xxs)
         .background(isStrong ? ColorTokens.warning.opacity(0.18) : ColorTokens.warning.opacity(0.12))
         .clipShape(Capsule())
-        .accessibilityLabel(isStrong ? "Likely recall match" : "Possible recall match")
+        .accessibilityLabel(isStrong ? L10n.Card.likelyMatch : L10n.Card.possibleMatch)
     }
 }

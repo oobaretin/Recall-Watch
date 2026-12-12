@@ -9,7 +9,7 @@ struct ScanLookupPreview: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: SpacingTokens.sm) {
-            Label("Looking up UPC", systemImage: "sparkle.magnifyingglass")
+            Label(L10n.Lookup.lookingUp, systemImage: "sparkle.magnifyingglass")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(ColorTokens.brandTeal)
                 .contentTransition(.symbolEffect(.replace))

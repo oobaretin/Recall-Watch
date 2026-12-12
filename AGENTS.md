@@ -9,7 +9,7 @@ Use **[SwiftUI Pro](.agents/skills/swiftui-pro/SKILL.md)** (Paul Hudson, MIT) wh
 
 Read `SKILL.md` first, then pull in relevant files under `.agents/skills/swiftui-pro/references/` as needed.
 
-**Project-specific:** minimum deployment **iOS 17.0**; respect availability checks. Prefer SwiftUI over UIKit. Ask before adding third-party dependencies.
+**Project-specific:** minimum deployment **iOS 18.0**; user-facing copy via `Localization/L10n.swift` + `Localizable.xcstrings`. Prefer SwiftUI over UIKit. Ask before adding third-party dependencies.
 
 ## Other areas
 

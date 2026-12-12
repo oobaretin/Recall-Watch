@@ -5,6 +5,7 @@ struct PaywallView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(SubscriptionStore.self) private var subscription
     @Environment(WatchlistStore.self) private var watchlist
+    @Environment(HapticCoordinator.self) private var haptics
 
     @State private var isPurchasing = false
     @State private var purchaseError: String?
@@ -27,7 +28,7 @@ struct PaywallView: View {
                         legalFootnote
                         LegalLinksRow()
 
-                        Button("Restore purchases") {
+                        Button(L10n.Action.restorePurchases) {
                             Task { await restore() }
                         }
                         .font(.footnote)
@@ -56,12 +57,12 @@ struct PaywallView: View {
                     }
                 }
             }
-            .navigationTitle("Recall Watch Pro")
+            .navigationTitle(L10n.Nav.paywall)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") {
-                        HapticFeedback.selectionChanged()
+                    Button(L10n.Action.close) {
+                        haptics.selectionChanged()
                         dismiss()
                     }
                 }
@@ -82,9 +83,9 @@ struct PaywallView: View {
         VStack(alignment: .leading, spacing: SpacingTokens.sm) {
             ScaledSymbolImage(systemName: "star.circle.fill", baseSize: 44)
                 .foregroundStyle(ColorTokens.accent)
-            Text("Go Pro")
+            Text(L10n.Paywall.goPro)
                 .font(.title.bold())
-            Text("Unlock unlimited items and keep recall monitoring on your whole pantry.")
+            Text(L10n.Paywall.subtitle)
                 .font(.subheadline)
                 .foregroundStyle(ColorTokens.foregroundSecondary)
         }
@@ -102,7 +103,7 @@ struct PaywallView: View {
 
     private var benefitsBlock: some View {
         VStack(alignment: .leading, spacing: SpacingTokens.sm) {
-            Text("Included")
+            Text(L10n.Paywall.included)
                 .font(.headline)
 
             ForEach(benefits, id: \.1) { icon, title in
@@ -120,7 +121,7 @@ struct PaywallView: View {
     @ViewBuilder
     private var plansBlock: some View {
         VStack(alignment: .leading, spacing: SpacingTokens.sm) {
-            Text("Choose a plan")
+            Text(L10n.Paywall.choosePlan)
                 .font(.headline)
 
             if let message = purchaseError {
@@ -140,13 +141,13 @@ struct PaywallView: View {
                 } else {
                     EmptyStateView(
                         systemImage: "creditcard.trianglebadge.exclamationmark",
-                        title: "Plans unavailable",
+                        title: L10n.Empty.plansTitle,
                         message: subscription.lastLoadError
                             ?? "We couldn’t load subscriptions. Check your connection and try again."
                     )
                     .frame(minHeight: 160)
 
-                    Button("Try again") {
+                    Button(L10n.Action.tryAgain) {
                         Task { await subscription.loadProducts() }
                     }
                     .font(.subheadline.weight(.medium))
@@ -159,7 +160,7 @@ struct PaywallView: View {
                         isSelected: selectedProductID == product.id,
                         isLoading: false
                     ) {
-                        HapticFeedback.selectionChanged()
+                        haptics.selectionChanged()
                         MotionAccess.withPreferred {
                             selectedProductID = product.id
                         }
@@ -176,7 +177,7 @@ struct PaywallView: View {
     }
 
     private var legalFootnote: some View {
-        Text("Payment is charged to your Apple ID. Subscriptions renew automatically unless canceled in Settings at least 24 hours before the period ends.")
+        Text(L10n.Paywall.legal)
             .font(.caption2)
             .foregroundStyle(ColorTokens.foregroundSecondary)
     }
@@ -208,12 +209,12 @@ struct PaywallView: View {
                 watchlist.isPro = subscription.isPro
                 if subscription.isPro {
                     SuccessPulse.fire()
-                    HapticFeedback.success()
+                    haptics.success()
                     dismiss()
                 }
             } catch {
                 purchaseError = error.localizedDescription
-                HapticFeedback.error()
+                haptics.error()
             }
         }
     }
@@ -223,10 +224,10 @@ struct PaywallView: View {
         watchlist.isPro = subscription.isPro
         if subscription.isPro {
             SuccessPulse.fire()
-            HapticFeedback.success()
+            haptics.success()
             dismiss()
         } else {
-            HapticFeedback.warning()
+            haptics.warning()
         }
     }
 }

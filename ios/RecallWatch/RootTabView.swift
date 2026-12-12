@@ -4,30 +4,24 @@ struct RootTabView: View {
     @Binding var selection: Int
     @Environment(RecallCheckService.self) private var recallCheck
 
-    private var alertBadge: String? {
-        let count = recallCheck.matches.count
-        guard count > 0 else { return nil }
-        return count > 99 ? "99+" : "\(count)"
-    }
-
     var body: some View {
         TabView(selection: $selection) {
-            ScanView(selectedTab: $selection)
-                .tabItem { Label("Scan", systemImage: "barcode.viewfinder") }
-                .tag(Theme.Tab.scan)
+            Tab(L10n.Tab.scan, systemImage: "barcode.viewfinder", value: Theme.Tab.scan) {
+                ScanView(selectedTab: $selection)
+            }
 
-            WatchlistView(selectedTab: $selection)
-                .tabItem { Label("Watchlist", systemImage: "list.bullet.rectangle") }
-                .tag(Theme.Tab.watchlist)
+            Tab(L10n.Tab.watchlist, systemImage: "list.bullet.rectangle", value: Theme.Tab.watchlist) {
+                WatchlistView(selectedTab: $selection)
+            }
 
-            AlertsView(selectedTab: $selection)
-                .tabItem { Label("Alerts", systemImage: "bell.badge") }
-                .tag(Theme.Tab.alerts)
-                .badge(alertBadge)
+            Tab(L10n.Tab.alerts, systemImage: "bell.badge", value: Theme.Tab.alerts) {
+                AlertsView(selectedTab: $selection)
+            }
+            .badge(min(recallCheck.matches.count, 99))
 
-            SettingsView()
-                .tabItem { Label("Settings", systemImage: "gearshape") }
-                .tag(Theme.Tab.settings)
+            Tab(L10n.Tab.settings, systemImage: "gearshape", value: Theme.Tab.settings) {
+                SettingsView()
+            }
         }
     }
 }

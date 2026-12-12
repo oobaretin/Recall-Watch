@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Single primary CTA — full width, thumb-friendly, min 44pt.
 struct PrimaryActionButton: View {
+  @Environment(HapticCoordinator.self) private var haptics
+
   let title: String
   var systemImage: String?
   var isLoading: Bool = false
@@ -31,7 +33,7 @@ struct PrimaryActionButton: View {
   }
 
   private func handleTap() {
-    HapticFeedback.lightImpact()
+    haptics.lightImpact()
     action()
   }
 }

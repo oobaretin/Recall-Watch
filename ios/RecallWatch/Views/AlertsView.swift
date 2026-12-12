@@ -6,6 +6,7 @@ struct AlertsView: View {
 
     @Environment(WatchlistStore.self) private var watchlist
     @Environment(RecallCheckService.self) private var recallCheck
+    @Environment(HapticCoordinator.self) private var haptics
 
     @State private var revealedKeys: Set<String> = []
 
@@ -19,7 +20,7 @@ struct AlertsView: View {
                     loadingOverlay
                 }
             }
-            .navigationTitle("Alerts")
+            .navigationTitle(L10n.Nav.alerts)
             .navigationDestination(for: RecallMatch.self) { match in
                 RecallDetailView(match: match, item: item(for: match))
             }
@@ -58,9 +59,9 @@ struct AlertsView: View {
 
     private var primaryCTATitle: String {
         if watchlist.items.isEmpty {
-            return "Scan a product"
+            return L10n.Action.scanProduct
         }
-        return recallCheck.isLoading ? "Checking…" : "Check for recalls"
+        return recallCheck.isLoading ? L10n.Action.checking : L10n.Action.checkForRecalls
     }
 
     private var primaryCTAIcon: String? {
@@ -80,7 +81,7 @@ struct AlertsView: View {
             if recallCheck.matches.isEmpty {
                 EmptyStateView(
                     systemImage: "checkmark.shield",
-                    title: "No recall matches",
+                    title: L10n.Empty.alertsTitle,
                     message: emptyDescriptionText
                 )
             } else {
@@ -98,7 +99,7 @@ struct AlertsView: View {
                                 .buttonStyle(.plain)
 
                                 Button {
-                                    HapticFeedback.warning()
+                                    haptics.warning()
                                     MotionAccess.withPreferred {
                                         recallCheck.dismissMatch(match)
                                     }
@@ -109,7 +110,7 @@ struct AlertsView: View {
                                         .frame(minWidth: SpacingTokens.minTouch, minHeight: SpacingTokens.minTouch)
                                 }
                                 .buttonStyle(.plain)
-                                .accessibilityLabel("Dismiss alert")
+                                .accessibilityLabel(L10n.Action.dismissAlert)
                             }
                             .opacity(revealedKeys.contains(key) ? 1 : 0)
                             .offset(y: revealedKeys.contains(key) ? 0 : 14)
@@ -170,9 +171,9 @@ struct AlertsView: View {
 
     private var emptyDescriptionText: String {
         if watchlist.items.isEmpty {
-            return "Add products from the Scan tab, then we’ll compare them to recent FDA enforcement data."
+            return L10n.Empty.alertsNoItems
         }
-        return "Tap below to compare your watchlist to recent FDA enforcement data."
+        return L10n.Empty.alertsHasItems
     }
 
     private func item(for match: RecallMatch) -> WatchlistItem? {
@@ -182,14 +183,14 @@ struct AlertsView: View {
     private func checkRecalls() async {
         if watchlist.items.isEmpty {
             selectedTab = Theme.Tab.scan
-            HapticFeedback.selectionChanged()
+            haptics.selectionChanged()
             return
         }
         await recallCheck.refresh(watchlist: watchlist.items)
         if !recallCheck.matches.isEmpty {
-            HapticFeedback.warning()
+            haptics.warning()
         } else if recallCheck.errorMessage == nil {
-            HapticFeedback.success()
+            haptics.success()
         }
     }
 }

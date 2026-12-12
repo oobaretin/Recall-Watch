@@ -8,6 +8,7 @@ struct ScanView: View {
     @Environment(WatchlistStore.self) private var watchlist
     @Environment(SubscriptionStore.self) private var subscription
     @Environment(RecallCheckService.self) private var recallCheck
+    @Environment(HapticCoordinator.self) private var haptics
 
     @State private var manualBarcode = ""
     @State private var isLoading = false
@@ -50,7 +51,7 @@ struct ScanView: View {
                 if !isLoading {
                     VStack {
                         Spacer()
-                        PrimaryActionButton(title: "Scan barcode", systemImage: "barcode.viewfinder") {
+                        PrimaryActionButton(title: L10n.Action.scanBarcode, systemImage: "barcode.viewfinder") {
                             presentScanner()
                         }
                         .successPulseReceiver()
@@ -59,7 +60,7 @@ struct ScanView: View {
                     }
                 }
             }
-            .navigationTitle("Scan")
+            .navigationTitle(L10n.Nav.scan)
             .fullScreenCover(isPresented: $showScanner) {
                 NavigationStack {
                     BarcodeScannerView { code in
@@ -69,7 +70,7 @@ struct ScanView: View {
                     .ignoresSafeArea()
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            Button("Close") { showScanner = false }
+                            Button(L10n.Action.close) { showScanner = false }
                         }
                     }
                 }
@@ -132,7 +133,7 @@ struct ScanView: View {
             Text(heroTitle)
                 .font(.title3.weight(.semibold))
 
-            Text("Point your camera at a grocery UPC. We’ll add the product to your watchlist and check recalls.")
+            Text(L10n.Scan.heroSubtitle)
                 .font(.subheadline)
                 .foregroundStyle(ColorTokens.foregroundSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -146,18 +147,18 @@ struct ScanView: View {
     }
 
     private var heroTitle: String {
-        isLoading ? "Looking up product…" : "Scan a pantry product"
+        isLoading ? L10n.Scan.heroLoading : L10n.Scan.heroTitle
     }
 
     private var manualSection: some View {
         DisclosureGroup(isExpanded: $manualExpanded) {
             VStack(alignment: .leading, spacing: SpacingTokens.sm) {
-                TextField("UPC", text: $manualBarcode)
+                TextField(L10n.Scan.manualField, text: $manualBarcode)
                     .keyboardType(.numberPad)
                     .textFieldStyle(.roundedBorder)
                     .disabled(isLoading)
 
-                Button("Look up product") {
+                Button(L10n.Scan.manualLookup) {
                     Task {
                         await lookup(barcode: manualBarcode.trimmingCharacters(in: .whitespaces))
                     }
@@ -168,7 +169,7 @@ struct ScanView: View {
             }
             .padding(.top, SpacingTokens.xs)
         } label: {
-            Text("Enter code manually")
+            Text(L10n.Scan.manualEntry)
                 .font(.subheadline.weight(.medium))
         }
         .tint(ColorTokens.foregroundSecondary)
@@ -232,11 +233,11 @@ struct ScanView: View {
 
             MotionAccess.withPreferred {
                 resolvedPreview = (product.displayName, product.displayBrand)
-                feedback = .success("Added \(product.displayName) to your watchlist.")
+                feedback = .success(L10n.Scan.addedToWatchlist(product.displayName))
             }
             manualBarcode = ""
             SuccessPulse.fire()
-            HapticFeedback.success()
+            haptics.success()
 
             await recallCheck.refresh(watchlist: watchlist.items)
             if !recallCheck.matches.isEmpty {
@@ -250,7 +251,7 @@ struct ScanView: View {
                 lookupBarcode = nil
                 feedback = .error(error.localizedDescription)
             }
-            HapticFeedback.error()
+            haptics.error()
         }
     }
 
@@ -258,9 +259,9 @@ struct ScanView: View {
         guard DataScannerViewController.isSupported, DataScannerViewController.isAvailable else {
             MotionAccess.withPreferred {
                 manualExpanded = true
-                feedback = .error("Barcode scanning isn’t available here. Enter the UPC manually.")
+                feedback = .error(L10n.Scan.scannerUnavailable)
             }
-            HapticFeedback.warning()
+            haptics.warning()
             return
         }
         showScanner = true
