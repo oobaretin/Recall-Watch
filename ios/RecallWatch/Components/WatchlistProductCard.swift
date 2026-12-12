@@ -30,7 +30,7 @@ struct WatchlistProductCard: View {
                         Image(systemName: "trash")
                             .font(.footnote)
                             .foregroundStyle(ColorTokens.danger)
-                            .frame(width: 32, height: 32)
+                            .frame(minWidth: SpacingTokens.minTouch, minHeight: SpacingTokens.minTouch)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Remove from watchlist")
@@ -54,7 +54,6 @@ struct WatchlistProductCard: View {
         .matchedGeometryEffect(id: "card-\(item.id)", in: namespace, isSource: !isExpanded)
         .contentShape(RoundedRectangle(cornerRadius: SpacingTokens.cardRadius, style: .continuous))
         .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(isExpanded ? [] : .isButton)
     }
 
   private func matchBadge(_ confidence: MatchConfidence) -> some View {
@@ -69,7 +68,7 @@ struct WatchlistProductCard: View {
     }
     .padding(.horizontal, SpacingTokens.sm)
     .padding(.vertical, SpacingTokens.xxs)
-    .background(isStrong ? ColorTokens.warning.opacity(0.15) : Color.yellow.opacity(0.2))
+    .background(isStrong ? ColorTokens.warning.opacity(0.15) : ColorTokens.warning.opacity(0.12))
     .clipShape(Capsule())
   }
 }

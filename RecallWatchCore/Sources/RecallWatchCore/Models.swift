@@ -31,7 +31,7 @@ public enum MatchConfidence: String, Codable, Sendable {
     case possible
 }
 
-public struct RecallRecord: Codable, Equatable, Identifiable, Sendable {
+public struct RecallRecord: Codable, Equatable, Hashable, Identifiable, Sendable {
     public let id: String
     public let recallingFirm: String?
     public let productDescription: String?
@@ -65,7 +65,7 @@ public struct RecallRecord: Codable, Equatable, Identifiable, Sendable {
     }
 }
 
-public struct RecallMatch: Equatable, Codable, Sendable {
+public struct RecallMatch: Equatable, Hashable, Codable, Sendable {
     public let watchlistItemID: UUID
     public let recall: RecallRecord
     public let confidence: MatchConfidence

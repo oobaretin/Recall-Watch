@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import VisionKit
 
 struct ScanView: View {
     @Binding var selectedTab: Int
@@ -50,7 +51,7 @@ struct ScanView: View {
                     VStack {
                         Spacer()
                         PrimaryActionButton(title: "Scan barcode", systemImage: "barcode.viewfinder") {
-                            showScanner = true
+                            presentScanner()
                         }
                         .successPulseReceiver()
                         .padding(.horizontal, SpacingTokens.screenHorizontal)
@@ -253,6 +254,18 @@ struct ScanView: View {
             }
             HapticFeedback.error()
         }
+    }
+
+    private func presentScanner() {
+        guard DataScannerViewController.isSupported, DataScannerViewController.isAvailable else {
+            MotionAccess.withPreferred {
+                manualExpanded = true
+                feedback = .error("Barcode scanning isn’t available here. Enter the UPC manually.")
+            }
+            HapticFeedback.warning()
+            return
+        }
+        showScanner = true
     }
 
     private func ensureMinimumLookupDisplay(since start: ContinuousClock.Instant) async {

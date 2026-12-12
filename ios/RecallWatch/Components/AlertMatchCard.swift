@@ -4,7 +4,6 @@ import SwiftUI
 struct AlertMatchCard: View {
     let match: RecallMatch
     let watchlistItem: WatchlistItem?
-    let onDismiss: () -> Void
 
     private var isStrong: Bool { match.confidence == .strong }
 
@@ -12,20 +11,7 @@ struct AlertMatchCard: View {
         VStack(alignment: .leading, spacing: SpacingTokens.sm) {
             HStack(alignment: .top) {
                 severityBadge
-
                 Spacer(minLength: SpacingTokens.xs)
-
-                Button(action: {
-                    HapticFeedback.warning()
-                    onDismiss()
-                }) {
-                    Image(systemName: "xmark")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(ColorTokens.foregroundSecondary)
-                        .frame(width: 28, height: 28)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Dismiss alert")
             }
 
             Text(match.recall.productDescription ?? "Product")
@@ -47,6 +33,7 @@ struct AlertMatchCard: View {
                 Image(systemName: "chevron.right")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
             }
         }
         .padding(SpacingTokens.md)
@@ -55,9 +42,10 @@ struct AlertMatchCard: View {
         .clipShape(RoundedRectangle(cornerRadius: SpacingTokens.cardRadius, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: SpacingTokens.cardRadius, style: .continuous)
-                .stroke(isStrong ? ColorTokens.warning.opacity(0.35) : Color.yellow.opacity(0.35), lineWidth: 1)
+                .stroke(isStrong ? ColorTokens.warning.opacity(0.35) : ColorTokens.warning.opacity(0.2), lineWidth: 1)
         )
         .accessibilityElement(children: .combine)
+        .accessibilityHint("Opens recall details")
     }
 
     private var severityBadge: some View {
@@ -73,7 +61,7 @@ struct AlertMatchCard: View {
         }
         .padding(.horizontal, SpacingTokens.sm)
         .padding(.vertical, SpacingTokens.xxs)
-        .background(isStrong ? ColorTokens.warning.opacity(0.18) : Color.yellow.opacity(0.22))
+        .background(isStrong ? ColorTokens.warning.opacity(0.18) : ColorTokens.warning.opacity(0.12))
         .clipShape(Capsule())
         .accessibilityLabel(isStrong ? "Likely recall match" : "Possible recall match")
     }

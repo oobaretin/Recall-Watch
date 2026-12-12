@@ -12,6 +12,7 @@ struct RecallWatchApp: App {
     @State private var recallCheck = RecallCheckService()
     @State private var pushSync = PushSyncService()
     @State private var onboarding = OnboardingStore()
+    @State private var isOnboardingPresented = false
     @State private var selectedTab = Theme.Tab.scan
 
     init() {
@@ -31,7 +32,7 @@ struct RecallWatchApp: App {
                 .environment(pushSync)
                 .environment(onboarding)
                 .tint(Theme.accent)
-                .fullScreenCover(isPresented: showOnboarding) {
+                .fullScreenCover(isPresented: $isOnboardingPresented) {
                     OnboardingView { enableNotifications, openScan, declinedNotifications in
                         finishOnboarding(
                             enableNotifications: enableNotifications,
@@ -39,6 +40,12 @@ struct RecallWatchApp: App {
                             declinedNotifications: declinedNotifications
                         )
                     }
+                }
+                .onAppear {
+                    isOnboardingPresented = !onboarding.isComplete
+                }
+                .onChange(of: onboarding.isComplete) { _, complete in
+                    if !complete { isOnboardingPresented = true }
                 }
                 .task {
                     wireDependencies()
@@ -79,20 +86,12 @@ struct RecallWatchApp: App {
         }
     }
 
-    private var showOnboarding: Binding<Bool> {
-        Binding(
-            get: { !onboarding.isComplete },
-            set: { presented in
-                if !presented { onboarding.markComplete() }
-            }
-        )
-    }
-
     private func finishOnboarding(
         enableNotifications: Bool,
         openScan: Bool,
         declinedNotifications: Bool
     ) {
+        isOnboardingPresented = false
         onboarding.markComplete()
         if enableNotifications {
             onboarding.setNotificationPreference(.optedIn)

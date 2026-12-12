@@ -12,6 +12,7 @@ struct WatchlistView: View {
     @State private var expandedItemID: UUID?
     @State private var revealedIDs: Set<UUID> = []
     @State private var pendingDeleteID: UUID?
+    @State private var showDeleteConfirmation = false
     @State private var openMatch: RecallMatch?
 
     private var expandedItem: WatchlistItem? {
@@ -108,10 +109,7 @@ struct WatchlistView: View {
             }
             .confirmationDialog(
                 "Remove this item?",
-                isPresented: Binding(
-                    get: { pendingDeleteID != nil },
-                    set: { if !$0 { pendingDeleteID = nil } }
-                ),
+                isPresented: $showDeleteConfirmation,
                 titleVisibility: .visible
             ) {
                 Button("Remove", role: .destructive) {
@@ -124,6 +122,9 @@ struct WatchlistView: View {
                 Button("Cancel", role: .cancel) {
                     pendingDeleteID = nil
                 }
+            }
+            .onChange(of: showDeleteConfirmation) { _, isPresented in
+                if !isPresented { pendingDeleteID = nil }
             }
         }
     }
@@ -165,24 +166,39 @@ struct WatchlistView: View {
 
                         ForEach(Array(watchlist.items.enumerated()), id: \.element.id) { index, item in
                             if expandedItemID != item.id {
-                                WatchlistProductCard(
-                                    item: item,
-                                    primaryMatch: primaryMatch(for: item),
-                                    isExpanded: false,
-                                    namespace: watchlistNamespace,
-                                    onDelete: {
-                                        pendingDeleteID = item.id
-                                    }
-                                )
-                                .opacity(revealedIDs.contains(item.id) ? 1 : 0)
-                                .offset(y: revealedIDs.contains(item.id) ? 0 : 12)
-                                .mask(revealMask(for: item.id))
-                                .onTapGesture {
+                                Button {
                                     MotionAccess.withPreferred {
                                         HapticFeedback.selectionChanged()
                                         expandedItemID = item.id
                                     }
+                                } label: {
+                                    WatchlistProductCard(
+                                        item: item,
+                                        primaryMatch: primaryMatch(for: item),
+                                        isExpanded: false,
+                                        namespace: watchlistNamespace,
+                                        onDelete: nil
+                                    )
                                 }
+                                .buttonStyle(.plain)
+                                .accessibilityHint("Expands product details")
+                                .overlay(alignment: .topTrailing) {
+                                    Button {
+                                        pendingDeleteID = item.id
+                                        showDeleteConfirmation = true
+                                    } label: {
+                                        Image(systemName: "trash")
+                                            .font(.footnote)
+                                            .foregroundStyle(ColorTokens.danger)
+                                            .frame(minWidth: SpacingTokens.minTouch, minHeight: SpacingTokens.minTouch)
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityLabel("Remove from watchlist")
+                                    .padding(.trailing, SpacingTokens.xxs)
+                                }
+                                .opacity(revealedIDs.contains(item.id) ? 1 : 0)
+                                .offset(y: revealedIDs.contains(item.id) ? 0 : 12)
+                                .mask { revealMask(for: item.id) }
                                 .onAppear {
                                     revealCard(id: item.id, index: index)
                                 }
@@ -239,12 +255,5 @@ struct WatchlistView: View {
     private func primaryMatch(for item: WatchlistItem) -> RecallMatch? {
         let all = matches(for: item)
         return all.first { $0.confidence == .strong } ?? all.first
-    }
-}
-
-extension RecallMatch: @retroactive Hashable {
-    public func hash(into hasher: inout Hasher) {
-        hasher.combine(watchlistItemID)
-        hasher.combine(recall.id)
     }
 }

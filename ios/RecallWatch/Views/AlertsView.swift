@@ -86,23 +86,34 @@ struct AlertsView: View {
             } else {
                 ScrollView {
                     LazyVStack(spacing: SpacingTokens.sm) {
-                        ForEach(Array(recallCheck.matches.enumerated()), id: \.offset) { index, match in
+                        ForEach(Array(recallCheck.matches.enumerated()), id: \.element) { index, match in
                             let key = matchKey(match)
-                            NavigationLink(value: match) {
-                                AlertMatchCard(
-                                    match: match,
-                                    watchlistItem: item(for: match),
-                                    onDismiss: {
-                                        MotionAccess.withPreferred {
-                                            recallCheck.dismissMatch(match)
-                                        }
+                            HStack(alignment: .top, spacing: SpacingTokens.xs) {
+                                NavigationLink(value: match) {
+                                    AlertMatchCard(
+                                        match: match,
+                                        watchlistItem: item(for: match)
+                                    )
+                                }
+                                .buttonStyle(.plain)
+
+                                Button {
+                                    HapticFeedback.warning()
+                                    MotionAccess.withPreferred {
+                                        recallCheck.dismissMatch(match)
                                     }
-                                )
+                                } label: {
+                                    Image(systemName: "xmark")
+                                        .font(.caption2.weight(.semibold))
+                                        .foregroundStyle(ColorTokens.foregroundSecondary)
+                                        .frame(minWidth: SpacingTokens.minTouch, minHeight: SpacingTokens.minTouch)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel("Dismiss alert")
                             }
-                            .buttonStyle(.plain)
                             .opacity(revealedKeys.contains(key) ? 1 : 0)
                             .offset(y: revealedKeys.contains(key) ? 0 : 14)
-                            .mask(revealMask(isVisible: revealedKeys.contains(key)))
+                            .mask { revealMask(isVisible: revealedKeys.contains(key)) }
                             .onAppear {
                                 revealRow(key: key, index: index)
                             }
