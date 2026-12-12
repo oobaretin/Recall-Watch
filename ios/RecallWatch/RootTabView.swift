@@ -3,6 +3,7 @@ import SwiftUI
 struct RootTabView: View {
     @Binding var selection: Int
     @Environment(RecallCheckService.self) private var recallCheck
+    @Environment(HapticCoordinator.self) private var haptics
 
     var body: some View {
         TabView(selection: $selection) {
@@ -23,5 +24,6 @@ struct RootTabView: View {
                 SettingsView()
             }
         }
+        .environment(haptics)
     }
 }

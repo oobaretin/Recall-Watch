@@ -43,6 +43,7 @@ struct RecallWatchApp: App {
                             declinedNotifications: declinedNotifications
                         )
                     }
+                    .environment(haptics)
                 }
                 .onAppear {
                     isOnboardingPresented = !onboarding.isComplete

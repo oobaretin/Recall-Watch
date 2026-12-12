@@ -77,6 +77,7 @@ struct ScanView: View {
             }
             .sheet(isPresented: $showPaywall) {
                 PaywallView()
+                    .environment(haptics)
             }
             .onAppear { watchlist.isPro = subscription.isPro }
             .onChange(of: subscription.isPro) { _, pro in watchlist.isPro = pro }

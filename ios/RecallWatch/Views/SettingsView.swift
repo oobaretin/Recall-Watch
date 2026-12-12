@@ -5,6 +5,7 @@ struct SettingsView: View {
     @Environment(SubscriptionStore.self) private var subscription
     @Environment(PushSyncService.self) private var pushSync
     @Environment(OnboardingStore.self) private var onboarding
+    @Environment(HapticCoordinator.self) private var haptics
     @State private var showPaywall = false
     @State private var monitoringDetailsExpanded = false
     @State private var aboutExpanded = false
@@ -105,6 +106,7 @@ struct SettingsView: View {
             }
             .sheet(isPresented: $showPaywall) {
                 PaywallView()
+                    .environment(haptics)
             }
         }
     }
