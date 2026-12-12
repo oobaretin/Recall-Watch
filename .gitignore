@@ -9,3 +9,9 @@ node_modules/
 .wrangler/
 .dev.vars
 dist/
+
+# mobile-agent-testers (vendored from pierridotite/mobile-agent-testers)
+*_private.pem
+*.key
+/runs/
+__pycache__/
