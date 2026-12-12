@@ -80,10 +80,8 @@ struct PaywallView: View {
 
     private var hero: some View {
         VStack(alignment: .leading, spacing: SpacingTokens.sm) {
-            Image(systemName: "star.circle.fill")
-                .font(.system(size: 44))
+            ScaledSymbolImage(systemName: "star.circle.fill", baseSize: 44)
                 .foregroundStyle(ColorTokens.accent)
-                .symbolRenderingMode(.hierarchical)
             Text("Go Pro")
                 .font(.title.bold())
             Text("Unlock unlimited items and keep recall monitoring on your whole pantry.")

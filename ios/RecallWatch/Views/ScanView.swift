@@ -120,10 +120,8 @@ struct ScanView: View {
 
     private var scanHero: some View {
         VStack(spacing: SpacingTokens.md) {
-            Image(systemName: heroSymbol)
-                .font(.system(size: 56))
+            ScaledSymbolImage(systemName: heroSymbol, baseSize: 56)
                 .foregroundStyle(ColorTokens.brandTeal)
-                .symbolRenderingMode(.hierarchical)
                 .contentTransition(.symbolEffect(.replace))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, SpacingTokens.xl)

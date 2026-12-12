@@ -27,7 +27,7 @@ struct PrimaryActionButton: View {
     .buttonStyle(.borderedProminent)
     .tint(ColorTokens.accent)
     .disabled(isLoading)
-    .accessibilityHint(isLoading ? "Loading" : "")
+    .accessibilityValue(isLoading ? "Loading" : "")
   }
 
   private func handleTap() {

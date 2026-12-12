@@ -2,6 +2,8 @@ import SwiftUI
 import RecallWatchCore
 
 struct RecallDetailView: View {
+    private static let openFDAURL = URL(string: "https://open.fda.gov/")!
+
     let match: RecallMatch
     let item: WatchlistItem?
 
@@ -44,7 +46,7 @@ struct RecallDetailView: View {
             }
 
             Section {
-                Link("Search on openFDA", destination: URL(string: "https://open.fda.gov/")!)
+                Link("Search on openFDA", destination: Self.openFDAURL)
                 Text("Confirm with the manufacturer and FDA before discarding or consuming products.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)

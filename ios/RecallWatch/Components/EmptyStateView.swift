@@ -7,10 +7,8 @@ struct EmptyStateView: View {
 
   var body: some View {
     VStack(spacing: SpacingTokens.md) {
-      Image(systemName: systemImage)
-        .font(.system(size: 44))
+      ScaledSymbolImage(systemName: systemImage, baseSize: 44)
         .foregroundStyle(ColorTokens.foregroundSecondary)
-        .symbolRenderingMode(.hierarchical)
         .accessibilityHidden(true)
 
       Text(title)

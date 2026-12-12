@@ -10,6 +10,7 @@ struct OnboardingView: View {
     private let pageCount = 4
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .largeTitle) private var brandLogoSize: CGFloat = 140
 
     private var cloudMonitoringEnabled: Bool {
         AppConfiguration.enableCloudChecks
@@ -108,7 +109,7 @@ struct OnboardingView: View {
             Image("BrandLogo")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 140, height: 140)
+                .frame(width: brandLogoSize, height: brandLogoSize)
                 .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
                 .shadow(color: .black.opacity(0.25), radius: 16, y: 8)
                 .opacity(welcomeVisible ? 1 : 0)
@@ -185,8 +186,7 @@ struct OnboardingView: View {
     private var notificationsPage: some View {
         VStack(spacing: SpacingTokens.lg) {
             Spacer()
-            Image(systemName: "bell.badge.fill")
-                .font(.system(size: 56))
+            ScaledSymbolImage(systemName: "bell.badge.fill", baseSize: 56)
                 .foregroundStyle(ColorTokens.accent)
                 .symbolEffect(.bounce, value: page)
                 .accessibilityHidden(true)
